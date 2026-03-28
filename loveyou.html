@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Will You Be My Girlfriend? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Floating petals animation */
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: floatPetals linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatPetals {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: clamp(24px, 6vw, 36px);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .question {
+            font-size: clamp(20px, 5vw, 28px);
+            color: #333;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: clamp(16px, 4vw, 20px);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.95);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Success message styling */
+        .success-message {
+            display: none;
+            margin-top: 30px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flowers {
+            font-size: clamp(40px, 15vw, 80px);
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .poem {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #764ba2;
+            line-height: 1.8;
+            font-size: clamp(14px, 4vw, 18px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .surprise {
+            font-size: clamp(16px, 5vw, 20px);
+            color: #f5576c;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            button {
+                padding: 10px 25px;
+                min-width: 100px;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+            }
+            
+            button {
+                padding: 8px 20px;
+                min-width: 90px;
+            }
+        }
+
+        /* Heart background effect */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            animation: floatHeart 4s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 A Special Question 💕</h1>
+        <div class="question">Will you be my girlfriend?</div>
+        
+        <div class="buttons">
+            <button class="btn-yes" id="yesBtn">Yes ❤️</button>
+            <button class="btn-no" id="noBtn">No 💔</button>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <div class="flowers">🌸🌺🌻🌹🌷🌸</div>
+            <div class="poem">
+                ✨ <strong>A Little Poem Just for You</strong> ✨<br><br>
+                In lines of code and starlit skies,<br>
+                I found the love that never lies.<br>
+                With every function, loop, and call,<br>
+                You've been my favorite one of all.<br><br>
+                Your smile compiles without a flaw,<br>
+                The perfect program, that's what I saw.<br>
+                So here I am with heart so true,<br>
+                My darling, I'm so in love with you! 💕
+            </div>
+            <div class="surprise">
+                🎁 GOT YOU A SURPRISE AT MY PLACE! 🎁<br>
+                Can't wait to see you! 💝
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const successMessage = document.getElementById('successMessage');
+        const container = document.querySelector('.container');
+        
+        // Create floating petals and hearts
+        function createFloatingElement() {
+            const elements = ['🌸', '🌺', '🌻', '🌹', '🌷', '💕', '💖', '💗', '💓'];
+            const element = document.createElement('div');
+            const randomElement = elements[Math.floor(Math.random() * elements.length)];
+            element.textContent = randomElement;
+            element.classList.add(randomElement === '🌸' || randomElement === '🌺' || randomElement === '🌻' || randomElement === '🌹' || randomElement === '🌷' ? 'petal' : 'heart');
+            
+            // Random position
+            const startX = Math.random() * window.innerWidth;
+            const duration = Math.random() * 5 + 3; // 3-8 seconds
+            const size = Math.random() * 20 + 15; // 15-35px
+            
+            element.style.left = startX + 'px';
+            element.style.fontSize = size + 'px';
+            element.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(element);
+            
+            // Remove element after animation
+            setTimeout(() => {
+                element.remove();
+            }, duration * 1000);
+        }
+        
+        // Start creating floating elements periodically
+        let intervalId;
+        
+        function startFloatingElements() {
+            if (intervalId) clearInterval(intervalId);
+            intervalId = setInterval(() => {
+                createFloatingElement();
+            }, 800);
+        }
+        
+        // Stop floating elements
+        function stopFloatingElements() {
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+        
+        // Function to move "No" button randomly
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate available space within container
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 100;
+            
+            // Random position within container
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+        }
+        
+        // Make "No" button unclickable and moving
+        let noButtonMoves = false;
+        
+        noBtn.addEventListener('mouseenter', function() {
+            if (!noButtonMoves) {
+                moveNoButton();
+                noButtonMoves = true;
+            }
+        });
+        
+        // For mobile devices - move on touch start
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            if (!noButtonMoves) {
+                moveNoButton();
+                noButtonMoves = true;
+            }
+        });
+        
+        // Reset button position when mouse leaves
+        noBtn.addEventListener('mouseleave', function() {
+            // Optional: reset position after some time
+            setTimeout(() => {
+                if (!noButtonMoves) {
+                    noBtn.style.position = '';
+                    noBtn.style.left = '';
+                    noBtn.style.top = '';
+                }
+            }, 1000);
+        });
+        
+        // Yes button click handler
+        yesBtn.addEventListener('click', function() {
+            // Hide the buttons
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Start floating elements
+            startFloatingElements();
+            
+            // Create multiple floating elements initially
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => createFloatingElement(), i * 100);
+            }
+            
+            // Confetti effect (optional, adds more joy)
+            createConfetti();
+            
+            // Play a subtle sound? (optional - would require user interaction first)
+            // Uncomment if you want to add a sound effect (you'll need to host an audio file)
+            // const audio = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+            // audio.play().catch(e => console.log('Audio play failed:', e));
+        });
+        
+        // Simple confetti effect
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '1000';
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+        
+        // Add CSS for confetti
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    transform: translateY(-10px) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Ensure container has relative positioning for absolute positioned no button
+        container.style.position = 'relative';
+        
+        // Make sure "No" button is clickable? No, we prevent that by moving it
+        // But also prevent accidental clicking by resetting position on click attempt
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Move the button away if someone tries to click
+            moveNoButton();
+            return false;
+        });
+        
+        // Adjust button positions on window resize
+        window.addEventListener('resize', function() {
+            if (noButtonMoves) {
+                noBtn.style.position = '';
+                noBtn.style.left = '';
+                noBtn.style.top = '';
+                noButtonMoves = false;
+            }
+        });
+        
+        // Add touch support for mobile devices
+        document.addEventListener('touchmove', function(e) {
+            // Prevent scrolling when touching the no button
+            if (e.target === noBtn || noBtn.contains(e.target)) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        // Show initial floating elements
+        setTimeout(() => {
+            for (let i = 0; i < 5; i++) {
+                createFloatingElement();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
